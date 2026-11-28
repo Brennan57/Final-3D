@@ -16,10 +16,13 @@ TODO.
 ### Milestone 1
 #### Report 1
 Playtest Report for Rodrigo Cruz
+
 Good job on your milestone 1, but the game space is a bit tight and was personally hard to move around, especially when there was so much friction on the platforms; I was just hugging the side of them and floated in the air. Another thing is that when you press space in the air, it does the jumping animation.
 
 #### Report 2
-TODO.
+Playtest Report for David Lee
+
+Good job on your milestone 1, but I noticed that the bolder that is supposed to act like your obstical gets pushed by the deer and katamari (which im pretty sure is not what it is supposed to do). You also can't go under a pavilion, and you can't pick up the lizards/NPCs (they also don't walk). Oh and there's a bug that just has the player spin rapidly during the game over, so my might want ot freeze rotation.
 
 ### Milestone 2
 #### Report 1

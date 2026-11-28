@@ -15,7 +15,8 @@ TODO.
 ## Playtesting Reports
 ### Milestone 1
 #### Report 1
-TODO.
+Playtest Report for Rodrigo Cruz
+Good job on your milestone 1, but the game space is a bit tight and was personally hard to move around, especially when there was so much friction on the platforms; I was just hugging the side of them and floated in the air. Another thing is that when you press space in the air, it does the jumping animation.
 
 #### Report 2
 TODO.

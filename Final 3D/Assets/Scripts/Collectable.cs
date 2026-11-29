@@ -16,6 +16,7 @@ public class Collectable : MonoBehaviour
     [SerializeField] private Transform parent;
     [SerializeField] private Transform ogparent;
     [SerializeField] private Katamari kata;
+    private NPC liz;
 
     // ------------------------------------------------------------------------
     private void Start ()
@@ -24,6 +25,7 @@ public class Collectable : MonoBehaviour
 
         _colliders = GetComponents<Collider>();
         _rigidbody = GetComponent<Rigidbody>();
+        liz = GetComponentInParent<NPC>();
 /*
         BoxCollider originalCollider = GetComponent<BoxCollider>();
         trigger = gameObject.AddComponent<BoxCollider>();
@@ -74,9 +76,31 @@ public class Collectable : MonoBehaviour
         // (You don't need to change this.)
         _rigidbody.isKinematic = false;
 
+
         // Add a force to the rigidbody to make it fly upwards.
         _rigidbody.AddForce(Vector3.up * 10, ForceMode.Impulse);
         // Tell the UI that we removed this item.
+        
+    }
+
+    public void callbyebye(Vector3 droppos){
+        _rigidbody.transform.position = droppos;
+
+        // Enable all of this object's colliders.
+        for(int i = 0; i<_colliders.Length;i++){
+            _colliders[i].enabled = true;
+        }
+
+        // This line sets the rigidbody to kinematic so it'll start using physics again.
+        // (You don't need to change this.)
+        _rigidbody.isKinematic = false;
+
+
+        // Add a force to the rigidbody to make it fly upwards.
+        _rigidbody.AddForce((Vector3.up * 10) + (Vector3.back*5), ForceMode.Impulse);
+        // Tell the UI that we removed this item.
+
+        liz.byebye();
         
     }
 }

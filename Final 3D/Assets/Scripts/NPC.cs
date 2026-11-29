@@ -8,6 +8,7 @@ public class NPC : MonoBehaviour
     [SerializeField] private Animator _animator;
     [SerializeField] private NavMeshAgent _navAgent;
     [SerializeField] private GameObject _explosionVFX;
+    private NPC npc;
 
     private Transform _playerTransform;
     private bool _wasCaptured;
@@ -62,9 +63,28 @@ public class NPC : MonoBehaviour
         //Debug.Log("npc got captured");
     }
 
+    public void byebye(){
+        _animator.SetBool("trapped", false);
+        _navAgent.enabled = true;
+        enabled = true;
+    }
+
     // ------------------------------------------------------------------------
     // Add a built-in Unity method to detect COLLISIONS.
     // IF this NPC was previously captured in the Katamari,
     //      then when it collides with something,
     //      it should explode.
+    private void OnCollisionEnter(){
+        byebye();
+        if(_wasCaptured){
+            _explosionVFX.transform.position = transform.position;
+            _explosionVFX.SetActive(true);
+            enabled=false;
+            gameObject.SetActive(false);
+            
+            Debug.Log("ur dead");
+        }
+        
+    }
+
 }

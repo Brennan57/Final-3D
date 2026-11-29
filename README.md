@@ -9,6 +9,7 @@ Made the enviornment for the game and researched mouse buttons and buttons so i 
 [Diagram](https://docs.google.com/drawings/d/1lyUvX9xFl_Ke62FUQqgeqB9A1h8SJJEp1YE0m3SWVpc/edit)
 
 One techincal problem that I encountered while creating the game was using a NavMeshAgent on the player. This caused the player to not be able to jump since the player needed to be in contacted with the terrain it was on. I did not know this while coding the player, so when I treid writing code to make it jump, it would just stand still. I would then put code that manually changed the player's y-position, _playerRigidbody.transform.position = new Vector3(50,10,25);. To my suprise, it stayed on the floor, so I put debug.log at the start and end of my code to print out the position of the player
+
 if(Input.GetKeyDown(KeyCode.Space)&&_isGrounded){
             //Debug.Log(_playerRigidbody.transform.position);
             _animator.SetBool("jumping",true);
@@ -20,9 +21,8 @@ if(Input.GetKeyDown(KeyCode.Space)&&_isGrounded){
             _isGrounded=false;
             //Debug.Log(_playerRigidbody.transform.position);
         }. 
-The results showed that it was changing positions, but it always ended up back at the floor. I went to the player game object and tried disableing the NavMeshAgent. The player finially was able to be in the air, so I commented the code that set the player's position manually. 
 
-When I didn't have a NavMeshAgent, the player would just phase right through the floor. I realize that my player didn't have any type of collition componant. I gave it a box componant, and it was able to stand, jump, and move!
+The results showed that it was changing positions, but it always ended up back at the floor. I went to the player game object and tried disableing the NavMeshAgent. The player finially was able to be in the air, so I commented the code that set the player's position manually. When I didn't have a NavMeshAgent, the player would just phase right through the floor. I realize that my player didn't have any type of collition componant. I gave it a box componant, and it was able to stand, jump, and move!
 
 ### Milestone 2
 TODO.

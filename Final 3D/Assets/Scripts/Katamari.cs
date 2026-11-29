@@ -72,7 +72,7 @@ public class Katamari : MonoBehaviour
             // Grab a RANDOM member of our katamari collection.
             int random = Random.Range(0, _katamariCollection.Count);
             // Generate a position to drop it at- preferably by launching it far above the katamari sphere.
-            newpos = _sphereTransform.position+new Vector3(0,2,0);
+            newpos = player.transform.position+new Vector3(0,2,0);
             // Then, DROP that Collectable.
             /*
             if(_katamariCollection[random].tag.Equals("lizard")){

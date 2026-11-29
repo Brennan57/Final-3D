@@ -82,7 +82,7 @@ public class NPC : MonoBehaviour
             enabled=false;
             gameObject.SetActive(false);
             
-            Debug.Log("ur dead");
+            //Debug.Log("ur dead");
         }
         
     }

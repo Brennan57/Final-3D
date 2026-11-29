@@ -10,7 +10,9 @@ Made the enviornment for the game and researched mouse buttons and buttons so i 
 
 One techincal problem that I encountered while creating the game was using a NavMeshAgent on the player. This caused the player to not be able to jump since the player needed to be in contacted with the terrain it was on. I did not know this while coding the player, so when I treid writing code to make it jump, it would just stand still. I would then put code that manually changed the player's y-position, _playerRigidbody.transform.position = new Vector3(50,10,25);. To my suprise, it stayed on the floor, so I put debug.log at the start and end of my code to print out the position of the player
 
+
 if(Input.GetKeyDown(KeyCode.Space)&&_isGrounded){
+    
             //Debug.Log(_playerRigidbody.transform.position);
             _animator.SetBool("jumping",true);
             _playerRigidbody.isKinematic = false;

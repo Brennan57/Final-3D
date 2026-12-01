@@ -1,14 +1,21 @@
 using UnityEngine;
 
 // Add an enum to represent an item's rarity.
+public enum rarity{
+    com,
+    uncom,
+    rare
+}
 
 public class Collectable : MonoBehaviour
 {
     // Add a member varible to represent each collectable's rarity. Make sure
     //      it can be tuned from the Inspector.
+    /*
     [SerializeField] string com = "common";
     [SerializeField] string uncom = "uncommon";
     [SerializeField] string rare = "rare";
+    */
     private Collider[] _colliders;
     private Rigidbody _rigidbody;
     private GameController _gameController;
@@ -16,6 +23,8 @@ public class Collectable : MonoBehaviour
     [SerializeField] private Transform parent;
     [SerializeField] private Transform ogparent;
     [SerializeField] private Katamari kata;
+    [SerializeField] private rarity what;
+    [SerializeField] private GameController game;
     private NPC liz;
 
     // ------------------------------------------------------------------------
@@ -55,7 +64,7 @@ public class Collectable : MonoBehaviour
         _rigidbody.isKinematic = true;
 
         // Tell the GameController that we collected this item.
-        //GameController.CollectItem(string rarity);
+        game.CollectItem(what);
     }
 
     // ------------------------------------------------------------------------
@@ -80,7 +89,7 @@ public class Collectable : MonoBehaviour
         // Add a force to the rigidbody to make it fly upwards.
         _rigidbody.AddForce(Vector3.up * 10, ForceMode.Impulse);
         // Tell the UI that we removed this item.
-        
+        game.RemoveItem(what);
     }
 
     public void callbyebye(Vector3 droppos){

@@ -13,6 +13,9 @@ public class GameController : MonoBehaviour
     [SerializeField] private TMP_Text comtext;
     [SerializeField] private TMP_Text uncomtext;
     [SerializeField] private TMP_Text raretext;
+    [SerializeField] private TMP_Text comtextdisplay;
+    [SerializeField] private TMP_Text uncomtextdisplay;
+    [SerializeField] private TMP_Text raretextdisplay;
 
     // Add member variables to store references to all of the UI text.
 
@@ -123,18 +126,18 @@ public class GameController : MonoBehaviour
 
     // ------------------------------------------------------------------------
     // Add a paramter to this method to represent the item's rarity.
-    public void CollectItem (string rarity)
+    public void CollectItem (rarity what)
     {
         // Using a SWITCH STATEMENT,
         // based on the item's rarity, update the appropriate points variable.
-        switch (rarity){
-            case "common":
+        switch (what){
+            case rarity.com:
             _commonPoints++;
             break;
-            case "uncommon":
+            case rarity.uncom:
             _uncommonPoints++;
             break;
-            case "rare":
+            case rarity.rare:
             _rarePoints++;
             break;
         }
@@ -143,18 +146,18 @@ public class GameController : MonoBehaviour
     }
 
     // ------------------------------------------------------------------------
-    public void RemoveItem (string rarity)
+    public void RemoveItem (rarity what)
     {
         // Using a SWITCH STATEMENT,
         // based on the item's rarity, update the appropriate points variable.
-        switch (rarity){
-            case "common":
+        switch (what){
+            case rarity.com:
             _commonPoints--;
             break;
-            case "uncommon":
+            case rarity.uncom:
             _uncommonPoints--;
             break;
-            case "rare":
+            case rarity.rare:
             _rarePoints--;
             break;
         }
@@ -164,7 +167,9 @@ public class GameController : MonoBehaviour
     // ------------------------------------------------------------------------
     private void UpdatePointsText()
     {
-        //_timeText.text = (_timeRemaining);
+        comtextdisplay.text = ("Common: "+_commonPoints);
+        uncomtextdisplay.text = ("Uncommon: "+_uncommonPoints);
+        raretextdisplay.text = ("Rare: "+_rarePoints);
         
     }
 

@@ -1373,6 +1373,7 @@ MonoBehaviour:
   comtextdisplay: {fileID: 725049610}
   uncomtextdisplay: {fileID: 2035889849}
   raretextdisplay: {fileID: 1964436990}
+  total: {fileID: 795678961}
 --- !u!1 &472887831
 GameObject:
   m_ObjectHideFlags: 0
@@ -7107,7 +7108,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 38.45
+  m_fontSize: 44.7
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1

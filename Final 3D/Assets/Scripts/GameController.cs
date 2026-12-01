@@ -16,12 +16,14 @@ public class GameController : MonoBehaviour
     [SerializeField] private TMP_Text comtextdisplay;
     [SerializeField] private TMP_Text uncomtextdisplay;
     [SerializeField] private TMP_Text raretextdisplay;
+    [SerializeField] private TMP_Text total;
 
     // Add member variables to store references to all of the UI text.
 
     private int _commonPoints;
     private int _uncommonPoints;
     private int _rarePoints;
+    private int finalpoints;
     //public Vector2 mousePosition { get; };
 
 
@@ -112,7 +114,8 @@ public class GameController : MonoBehaviour
 
         _timeText.text = ("Time: 0");
 
-
+        finalpoints = _commonPoints+_uncommonPoints*2+_rarePoints*3;
+        total.text = ("Final Score: "+finalpoints);
     }
 
     // ------------------------------------------------------------------------

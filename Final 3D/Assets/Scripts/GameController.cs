@@ -17,6 +17,7 @@ public class GameController : MonoBehaviour
     [SerializeField] private TMP_Text uncomtextdisplay;
     [SerializeField] private TMP_Text raretextdisplay;
     [SerializeField] private TMP_Text total;
+    [SerializeField] private AudioSource bgmusic;
 
     // Add member variables to store references to all of the UI text.
 
@@ -36,6 +37,7 @@ public class GameController : MonoBehaviour
     {
         SetGameEnabled(false);
         UpdatePointsText();
+        bgmusic.Play();
     }
 
 
@@ -77,6 +79,7 @@ public class GameController : MonoBehaviour
                 EndGame();
             }
         }
+        
     }
 
     // ------------------------------------------------------------------------
